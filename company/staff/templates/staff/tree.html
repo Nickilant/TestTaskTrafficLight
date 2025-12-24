@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Структура компании</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle:hover {
+            color: #0d6efd;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .department {
+            border-left: 3px solid #dee2e6;
+            padding-left: 10px;
+        }
+
+        .employee {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                🏢 Структура компании
+            </h4>
+
+            <ul class="list-group list-group-flush">
+                {% include "staff/tree_node.html" with nodes=tree %}
+            </ul>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("click", function (event) {
+        const toggle = event.target.closest(".toggle");
+        if (!toggle) {
+            return;
+        }
+
+        const targetId = toggle.dataset.target;
+        const element = document.getElementById(targetId);
+
+        if (!element) {
+            return;
+        }
+
+        element.classList.toggle("hidden");
+        toggle.textContent = element.classList.contains("hidden") ? "▶" : "▼";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% for node in nodes %}
+<li class="list-group-item border-0">
+
+    <div class="department">
+
+        <span
+            class="toggle fw-semibold"
+            data-target="node-{{ node.department.id }}"
+        >
+            ▶
+        </span>
+
+        <span class="ms-1">
+            {{ node.department.name }}
+        </span>
+
+        <div
+            id="node-{{ node.department.id }}"
+            class="hidden mt-2 ms-4"
+        >
+
+            {% if node.employees %}
+                <ul class="list-group list-group-flush mb-2">
+                    {% for employee in node.employees %}
+                        <li class="list-group-item px-2 py-1 employee">
+                            <strong>{{ employee.full_name }}</strong>
+                            <span class="text-muted">
+                                — {{ employee.position }}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if node.children %}
+                <ul class="list-group list-group-flush">
+                    {% include "staff/tree_node.html" with nodes=node.children %}
+                </ul>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</li>
+{% endfor %}
